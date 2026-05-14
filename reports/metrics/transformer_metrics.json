@@ -1,0 +1,99 @@
+{
+  "model_name": "distilbert-base-uncased",
+  "train_time_seconds": 3488.379243373871,
+  "device": "NVIDIA GeForce GTX 1650",
+  "fp16": true,
+  "batch_size": 16,
+  "grad_accum_steps": 2,
+  "epochs": 1,
+  "max_length": 128,
+  "model_path": "models/distilbert/final",
+  "val": {
+    "split": "val",
+    "accuracy": 0.9994059994059994,
+    "precision": 0.9993775287892935,
+    "recall": 0.9993775287892935,
+    "f1": 0.9993775287892935,
+    "confusion_matrix": [
+      [
+        3519,
+        2
+      ],
+      [
+        2,
+        3211
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9994319795512638,
+        "recall": 0.9994319795512638,
+        "f1-score": 0.9994319795512638,
+        "support": 3521.0
+      },
+      "1": {
+        "precision": 0.9993775287892935,
+        "recall": 0.9993775287892935,
+        "f1-score": 0.9993775287892935,
+        "support": 3213.0
+      },
+      "accuracy": 0.9994059994059994,
+      "macro avg": {
+        "precision": 0.9994047541702786,
+        "recall": 0.9994047541702786,
+        "f1-score": 0.9994047541702786,
+        "support": 6734.0
+      },
+      "weighted avg": {
+        "precision": 0.9994059994059994,
+        "recall": 0.9994059994059994,
+        "f1-score": 0.9994059994059994,
+        "support": 6734.0
+      }
+    }
+  },
+  "test": {
+    "split": "test",
+    "accuracy": 0.9992574992574993,
+    "precision": 0.9990665836963286,
+    "recall": 0.9993775287892935,
+    "f1": 0.9992220320522794,
+    "confusion_matrix": [
+      [
+        3518,
+        3
+      ],
+      [
+        2,
+        3211
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9994318181818181,
+        "recall": 0.9991479693268958,
+        "f1-score": 0.9992898735975003,
+        "support": 3521.0
+      },
+      "1": {
+        "precision": 0.9990665836963286,
+        "recall": 0.9993775287892935,
+        "f1-score": 0.9992220320522794,
+        "support": 3213.0
+      },
+      "accuracy": 0.9992574992574993,
+      "macro avg": {
+        "precision": 0.9992492009390734,
+        "recall": 0.9992627490580946,
+        "f1-score": 0.9992559528248899,
+        "support": 6734.0
+      },
+      "weighted avg": {
+        "precision": 0.9992575534948747,
+        "recall": 0.9992574992574993,
+        "f1-score": 0.999257504294739,
+        "support": 6734.0
+      }
+    }
+  }
+}

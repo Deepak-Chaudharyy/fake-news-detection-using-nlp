@@ -1,0 +1,11 @@
+# GPU build of PyTorch — install BEFORE the rest of requirements.txt to
+# pin a CUDA-enabled wheel. Adjust the cu12X tag to match your driver.
+#
+#   pip install -r requirements-gpu.txt --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+#
+# GTX 1650 supports up to CUDA 12.x with current drivers. Colab T4 is the same.
+
+torch==2.4.1
+torchvision==0.19.1
+torchaudio==2.4.1

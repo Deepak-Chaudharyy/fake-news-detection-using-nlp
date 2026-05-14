@@ -1,0 +1,59 @@
+# Central config for the fake-news-detection pipeline.
+# All scripts read from this file. Override values from the CLI when needed.
+
+dataset:
+  kaggle_slug: "emineyetm/fake-news-detection-datasets"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  # Files inside the Kaggle archive
+  fake_csv: "News _dataset/Fake.csv"
+  true_csv: "News _dataset/True.csv"
+
+split:
+  test_size: 0.15
+  val_size: 0.15
+  random_state: 42
+  stratify: true
+
+preprocess:
+  # Combine title + body for richer signal. Set to false to use body only.
+  use_title: true
+  lowercase: true
+  remove_urls: true
+  remove_html: true
+  remove_punct_for_baseline: true   # transformer keeps punctuation
+  min_chars: 20
+
+baseline:
+  vectorizer:
+    ngram_min: 1
+    ngram_max: 2
+    max_features: 50000
+    min_df: 2
+    sublinear_tf: true
+  models:
+    - logistic_regression
+    - linear_svm
+    - multinomial_nb
+  output_dir: "models/baseline"
+
+transformer:
+  model_name: "distilbert-base-uncased"
+  max_length: 128           # most articles' signal is in the first ~100 tokens; 4x speedup vs 256
+  batch_size: 16            # GTX 1650 4GB: 16 with fp16 + max_length 128
+  grad_accum_steps: 2       # effective batch = 32
+  epochs: 1                 # this dataset is large + easy; 1 epoch is plenty
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  fp16: true                # critical for 4GB VRAM
+  output_dir: "models/distilbert"
+  seed: 42
+
+reports:
+  metrics_dir: "reports/metrics"
+  figures_dir: "reports/figures"
+
+label_map:
+  fake: 0
+  real: 1

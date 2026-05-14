@@ -1,0 +1,82 @@
+# Data (downloaded/processed - too large for git)
+data/raw/
+data/processed/
+data/interim/
+data/external/
+
+# Trained model artifacts
+models/*
+!models/.gitkeep
+
+# Reports - small example PNGs and metrics JSON are committed for the README;
+# ignore only oversized dumps (e.g. PDFs, large jpegs from ad-hoc experiments).
+reports/figures/*.pdf
+reports/figures/*.jpg
+!reports/figures/.gitkeep
+!reports/metrics/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and runs
+logs/
+runs/
+wandb/
+mlruns/
+*.log
+
+# HF cache (can be huge)
+.cache/
+hf_cache/
+
+# Kaggle credentials
+kaggle.json
+.kaggle/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Claude Code session state
+.claude/

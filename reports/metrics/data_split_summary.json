@@ -1,0 +1,26 @@
+{
+  "train": {
+    "rows": 31421,
+    "label_dist": {
+      "0": 16430,
+      "1": 14991
+    },
+    "path": "data/processed/train.csv"
+  },
+  "val": {
+    "rows": 6734,
+    "label_dist": {
+      "0": 3521,
+      "1": 3213
+    },
+    "path": "data/processed/val.csv"
+  },
+  "test": {
+    "rows": 6734,
+    "label_dist": {
+      "0": 3521,
+      "1": 3213
+    },
+    "path": "data/processed/test.csv"
+  }
+}

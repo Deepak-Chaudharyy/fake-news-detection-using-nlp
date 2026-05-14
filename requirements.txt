@@ -1,0 +1,32 @@
+# Core
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+scipy>=1.11
+pyyaml>=6.0
+tqdm>=4.66
+joblib>=1.3
+
+# NLP
+nltk>=3.8
+regex>=2023.10
+
+# Dataset
+kagglehub[pandas-datasets]>=0.3.0
+
+# Plots
+matplotlib>=3.8
+seaborn>=0.13
+
+# Demo
+streamlit>=1.32
+
+# Tests
+pytest>=8.0
+
+# Transformers (CPU-installable; for GPU see requirements-gpu.txt)
+torch>=2.2
+transformers>=4.40
+datasets>=2.18
+accelerate>=0.29
+evaluate>=0.4
